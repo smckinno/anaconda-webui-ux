@@ -48948,19 +48948,18 @@ body {
 .pin-access-brand {
   display: flex;
   justify-content: center;
-  margin-bottom: 34px;
+  margin-bottom: 18px;
   color: #e00;
 }
 .pin-access-brand svg {
-  width: 58px;
-  height: 50px;
+  width: 64px;
+  height: 64px;
 }
 .pin-access-eyebrow {
-  margin: 0 0 32px;
+  margin: 0 0 44px;
   color: #575757;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.3px;
+  font-size: 16px;
+  font-weight: 600;
   text-align: center;
 }
 .welcome-card.pin-access h1 {
@@ -49129,6 +49128,9 @@ body {
   color: #ee0000;
   font-size: 64px;
 }
+.brand-mark:not(.completion-mark) {
+  margin-bottom: 14px;
+}
 .brand-mark svg {
   width: 64px;
   height: 64px;
@@ -49140,11 +49142,10 @@ body {
   font-size: 36px;
 }
 .eyebrow {
-  margin: 0 0 12px;
+  margin: 0 0 24px;
   color: var(--pf-t--global--text--color--subtle);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  font-size: 16px;
+  font-weight: 600;
 }
 .welcome-card h1 {
   margin: 0;

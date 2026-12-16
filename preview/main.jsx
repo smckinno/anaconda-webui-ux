@@ -27,9 +27,15 @@ import SunIcon from "@patternfly/react-icons/dist/esm/icons/sun-icon.js";
 import OutlinedMoonIcon from "@patternfly/react-icons/dist/esm/icons/outlined-moon-icon.js";
 import { Wizard, WizardStep } from "@patternfly/react-core/dist/esm/components/Wizard/index.js";
 import { Table, Thead, Tbody, Tr, Th, Td, TreeRowWrapper } from "@patternfly/react-table/dist/esm/components/Table/index.js";
-import { RedhatIcon } from "@patternfly/react-icons/dist/esm/icons/redhat-icon.js";
 import "@patternfly/patternfly/patternfly.css";
 import "./preview.scss";
+
+const RedhatIcon = () => (
+    <svg viewBox="0 0 512 512" aria-hidden="true">
+        <path fill="#151515" d="M113 179c-8 9-14 25-14 39 0 49 110 123 236 123 56 0 99-21 99-59 0-9-2-18-5-27-8 22-47 34-87 34-127 0-224-77-229-110Z" />
+        <path fill="#e00" d="M341.52 285.56c33.65 0 82.34-6.94 82.34-47 .22-6.74.86-1.82-20.88-96.24-4.62-19.15-8.68-27.84-42.31-44.65-26.09-13.34-82.92-35.37-99.73-35.37-15.66 0-20.2 20.17-38.87 20.17-18 0-31.31-15.06-48.12-15.06-16.14 0-26.66 11-34.78 33.62-27.5 77.55-26.28 74.27-26.12 78.27 0 24.8 97.64 106.11 228.47 106.11M429 254.84c4.65 22 4.65 24.35 4.65 27.25 0 37.66-42.33 58.56-98 58.56-125.74.08-235.91-73.65-235.91-122.33a49.55 49.55 0 0 1 4.06-19.72C58.56 200.86 0 208.93 0 260.63c0 84.67 200.63 189 359.49 189 121.79 0 152.51-55.08 152.51-98.58 0-34.21-29.59-73.05-82.93-96.24" />
+    </svg>
+);
 
 const stepContent = [
     { name: "Welcome", description: "Review the setup process and prepare to configure your system." },
@@ -640,7 +646,7 @@ const PinAccessScreen = ({ onUnlock }) => {
     return <main className="setup-backdrop theme-light">
         <section className="welcome-card pin-access" aria-labelledby="pin-access-title">
             <div className="pin-access-brand" aria-hidden="true"><RedhatIcon /></div>
-            <p className="pin-access-eyebrow">RED HAT ENTERPRISE LINUX</p>
+            <p className="pin-access-eyebrow">Red Hat Enterprise Linux</p>
             <h1 id="pin-access-title">Access the remote installer</h1>
             <p className="welcome-copy">Install RHEL on another machine using this browser.</p>
             <form onSubmit={submit} noValidate>
@@ -739,7 +745,7 @@ function App() {
     return <main className={`setup-backdrop theme-${theme}`}>
         {!started ? <section className="welcome-card" aria-labelledby="welcome-title">
             <div className="brand-mark" aria-hidden="true"><RedhatIcon /></div>
-            <p className="eyebrow">RED HAT ENTERPRISE LINUX</p>
+            <p className="eyebrow">Red Hat Enterprise Linux</p>
             <h1 id="welcome-title">Welcome</h1>
             <p className="welcome-copy">Let’s get your system ready. This guided setup will help you configure the essentials before installation.</p>
             <div className="appearance-selector">
