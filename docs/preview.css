@@ -49446,11 +49446,8 @@ body {
 .time-format-control {
   margin-top: var(--pf-t--global--spacer--md);
 }
-.time-format-control > p,
-.time-zone-select > p {
-  margin: 5px 0 0;
-  color: var(--pf-t--global--text--color--subtle);
-  font-size: var(--pf-t--global--font--size--body--sm);
+.time-format-control .pf-v6-c-form__group-label {
+  padding-bottom: var(--pf-t--global--spacer--sm);
 }
 .date-time-zone-toggle {
   display: flex;

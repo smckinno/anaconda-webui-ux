@@ -38893,10 +38893,44 @@
     "English - Ireland",
     "French - Canada",
     "German - Switzerland",
-    "Spanish - Puerto Rico"
+    "Spanish - Puerto Rico",
+    "Arabic - Saudi Arabia",
+    "Chinese - China",
+    "Chinese - Taiwan",
+    "Czech - Czechia",
+    "Danish - Denmark",
+    "Dutch - Netherlands",
+    "Finnish - Finland",
+    "French - France",
+    "German - Germany",
+    "Italian - Italy",
+    "Japanese - Japan",
+    "Korean - South Korea",
+    "Polish - Poland",
+    "Portuguese - Brazil",
+    "Swedish - Sweden"
   ];
   var suggestedKeyboardOptions = ["English (US)", "de-qwerty"];
-  var specialtyKeyboardOptions = ["adnw", "Dvorak", "Colemak"];
+  var specialtyKeyboardOptions = [
+    "adnw",
+    "Dvorak",
+    "Colemak",
+    "Arabic",
+    "Chinese",
+    "Czech",
+    "Danish",
+    "Dutch",
+    "Finnish",
+    "French (Canada)",
+    "French (France)",
+    "German",
+    "Italian",
+    "Japanese",
+    "Korean",
+    "Polish",
+    "Portuguese (Brazil)",
+    "Swedish"
+  ];
   var SearchableSetupSelect = ({ id, label, placeholder, value, onChange, groups }) => {
     const [isOpen, setIsOpen] = (0, import_react75.useState)(false);
     const [filter, setFilter] = (0, import_react75.useState)("");
@@ -38910,6 +38944,8 @@
         id,
         isOpen,
         selected: value,
+        maxMenuHeight: "280px",
+        isScrollable: true,
         onOpenChange: setIsOpen,
         onSelect: (_, selected) => {
           onChange(selected);
@@ -38928,7 +38964,8 @@
     { label: "Suggested keyboards", options: suggestedKeyboardOptions },
     { label: "Specialty keyboards", options: specialtyKeyboardOptions }
   ] })));
-  var TimeZoneSelect = ({ value, onChange }) => {
+  var describeTimeZone = (timeZone, date) => ["longOffset", "long"].map((timeZoneName) => new Intl.DateTimeFormat("en-US", { timeZone, timeZoneName }).formatToParts(date).find((part) => part.type === "timeZoneName").value).join(" \xB7 ");
+  var TimeZoneSelect = ({ value, onChange, date }) => {
     const [isOpen, setIsOpen] = (0, import_react75.useState)(false);
     return /* @__PURE__ */ import_react75.default.createElement(
       Select,
@@ -38940,13 +38977,9 @@
           onChange(selected);
           setIsOpen(false);
         },
-        toggle: (toggleRef) => /* @__PURE__ */ import_react75.default.createElement("button", { ref: toggleRef, type: "button", className: "date-time-zone-toggle", onClick: () => setIsOpen((current) => !current) }, /* @__PURE__ */ import_react75.default.createElement("span", null, value), /* @__PURE__ */ import_react75.default.createElement(AngleDownIcon, { "aria-hidden": "true" }))
+        toggle: (toggleRef) => /* @__PURE__ */ import_react75.default.createElement("button", { ref: toggleRef, id: "selected-time-zone", "aria-label": `Selected time zone: ${value}`, type: "button", className: "date-time-zone-toggle", onClick: () => setIsOpen((current) => !current) }, /* @__PURE__ */ import_react75.default.createElement("span", null, value), /* @__PURE__ */ import_react75.default.createElement(AngleDownIcon, { "aria-hidden": "true" }))
       },
-      /* @__PURE__ */ import_react75.default.createElement(SelectOption, { value: "America/Denver" }),
-      /* @__PURE__ */ import_react75.default.createElement(SelectOption, { value: "America/Chicago" }),
-      /* @__PURE__ */ import_react75.default.createElement(SelectOption, { value: "America/Los_Angeles" }),
-      /* @__PURE__ */ import_react75.default.createElement(SelectOption, { value: "America/New_York" }),
-      /* @__PURE__ */ import_react75.default.createElement(SelectOption, { value: "UTC" })
+      ["America/Denver", "America/Chicago", "America/Los_Angeles", "America/New_York", "UTC"].map((zone) => /* @__PURE__ */ import_react75.default.createElement(SelectOption, { key: zone, value: zone, description: describeTimeZone(zone, date) }, zone))
     );
   };
   var DateAndTimeContent = () => {
@@ -38962,7 +38995,7 @@
     }, []);
     const displayDate = new Intl.DateTimeFormat(void 0, { dateStyle: "medium" }).format(currentTime);
     const displayTime = new Intl.DateTimeFormat(void 0, { hour: "numeric", minute: "2-digit", second: "2-digit", hour12: timeFormat === "12" }).format(currentTime);
-    return /* @__PURE__ */ import_react75.default.createElement("section", { className: "date-time-content", "aria-labelledby": "setup-step-3-title" }, /* @__PURE__ */ import_react75.default.createElement(Title, { headingLevel: "h1", size: "2xl", id: "setup-step-3-title" }, "Date and Time"), /* @__PURE__ */ import_react75.default.createElement("p", { className: "date-time-description" }, "Set date and time first, then choose a time zone below."), /* @__PURE__ */ import_react75.default.createElement("section", { className: "date-time-section", "aria-labelledby": "clock-settings-title" }, /* @__PURE__ */ import_react75.default.createElement(Title, { headingLevel: "h2", size: "lg", id: "clock-settings-title" }, "Date and time"), /* @__PURE__ */ import_react75.default.createElement("p", null, "Choose how this device sets its clock."), /* @__PURE__ */ import_react75.default.createElement("div", { className: "date-time-radios", role: "radiogroup", "aria-label": "Date and time setting" }, /* @__PURE__ */ import_react75.default.createElement(Radio, { id: "clock-automatic", name: "clock-mode", label: "Automatically", isChecked: clockMode === "automatic", onChange: () => setClockMode("automatic") }), /* @__PURE__ */ import_react75.default.createElement(Radio, { id: "clock-manual", name: "clock-mode", label: "Manually", isChecked: clockMode === "manual", onChange: () => setClockMode("manual") })), clockMode === "automatic" ? /* @__PURE__ */ import_react75.default.createElement(Alert, { isInline: true, variant: "success", title: "Automatic time is on" }, /* @__PURE__ */ import_react75.default.createElement("p", null, "Syncing date and time from network time servers."), /* @__PURE__ */ import_react75.default.createElement("div", { className: "current-date-time", "aria-label": "Current date and time" }, /* @__PURE__ */ import_react75.default.createElement("div", null, /* @__PURE__ */ import_react75.default.createElement("span", null, "Current date"), /* @__PURE__ */ import_react75.default.createElement("strong", null, displayDate)), /* @__PURE__ */ import_react75.default.createElement("div", null, /* @__PURE__ */ import_react75.default.createElement("span", null, "Current time"), /* @__PURE__ */ import_react75.default.createElement("strong", null, displayTime)))) : /* @__PURE__ */ import_react75.default.createElement("div", { className: "date-time-manual-fields" }, /* @__PURE__ */ import_react75.default.createElement(FormGroup, { label: "Date", fieldId: "manual-date" }, /* @__PURE__ */ import_react75.default.createElement(TextInput, { id: "manual-date", type: "date", defaultValue: "2026-11-11" })), /* @__PURE__ */ import_react75.default.createElement(FormGroup, { label: "Time", fieldId: "manual-time" }, /* @__PURE__ */ import_react75.default.createElement(TextInput, { id: "manual-time", type: "time", defaultValue: timeFormat === "24" ? "22:42" : "10:42" }))), /* @__PURE__ */ import_react75.default.createElement(FormGroup, { label: "Time format", fieldId: "time-format", className: "time-format-control" }, /* @__PURE__ */ import_react75.default.createElement(ToggleGroup, { "aria-label": "Time format", isCompact: true }, /* @__PURE__ */ import_react75.default.createElement(ToggleGroupItem, { buttonId: "time-format-12", text: "12-hour", isSelected: timeFormat === "12", onChange: () => setTimeFormat("12") }), /* @__PURE__ */ import_react75.default.createElement(ToggleGroupItem, { buttonId: "time-format-24", text: "24-hour", isSelected: timeFormat === "24", onChange: () => setTimeFormat("24") })), /* @__PURE__ */ import_react75.default.createElement("p", null, "Choose how time is displayed. This preference works with either clock setting."))), /* @__PURE__ */ import_react75.default.createElement("section", { className: "date-time-section time-zone-section", "aria-labelledby": "zone-settings-title" }, /* @__PURE__ */ import_react75.default.createElement(Title, { headingLevel: "h2", size: "lg", id: "zone-settings-title" }, "Time zone"), /* @__PURE__ */ import_react75.default.createElement("p", null, "Choose a time zone automatically or select one yourself."), /* @__PURE__ */ import_react75.default.createElement("div", { className: "date-time-radios", role: "radiogroup", "aria-label": "Time zone setting" }, /* @__PURE__ */ import_react75.default.createElement(Radio, { id: "zone-automatic", name: "zone-mode", label: "Automatically", isChecked: zoneMode === "automatic", onChange: () => setZoneMode("automatic") }), /* @__PURE__ */ import_react75.default.createElement(Radio, { id: "zone-manual", name: "zone-mode", label: "Manually", isChecked: zoneMode === "manual", onChange: () => setZoneMode("manual") })), zoneMode === "automatic" ? /* @__PURE__ */ import_react75.default.createElement(Alert, { isInline: true, variant: "success", title: "Automatic time zone is on" }, /* @__PURE__ */ import_react75.default.createElement("p", null, "Using device location to select a time zone."), /* @__PURE__ */ import_react75.default.createElement("div", { className: "current-date-time current-time-zone", "aria-label": "Detected time zone" }, /* @__PURE__ */ import_react75.default.createElement("div", null, /* @__PURE__ */ import_react75.default.createElement("span", null, "Detected time zone"), /* @__PURE__ */ import_react75.default.createElement("strong", null, detectedTimeZone)))) : /* @__PURE__ */ import_react75.default.createElement(FormGroup, { label: "Selected time zone", fieldId: "selected-time-zone", className: "time-zone-select" }, /* @__PURE__ */ import_react75.default.createElement(TimeZoneSelect, { value: timeZone, onChange: setTimeZone }), /* @__PURE__ */ import_react75.default.createElement("p", null, "UTC\u221207:00 \xB7 Mountain Time"))));
+    return /* @__PURE__ */ import_react75.default.createElement("section", { className: "date-time-content", "aria-labelledby": "setup-step-3-title" }, /* @__PURE__ */ import_react75.default.createElement(Title, { headingLevel: "h1", size: "2xl", id: "setup-step-3-title" }, "Date and Time"), /* @__PURE__ */ import_react75.default.createElement("p", { className: "date-time-description" }, "Set date and time first, then choose a time zone below."), /* @__PURE__ */ import_react75.default.createElement("section", { className: "date-time-section", "aria-labelledby": "clock-settings-title" }, /* @__PURE__ */ import_react75.default.createElement(Title, { headingLevel: "h2", size: "lg", id: "clock-settings-title" }, "Date and time"), /* @__PURE__ */ import_react75.default.createElement("p", null, "Choose how this device sets its clock."), /* @__PURE__ */ import_react75.default.createElement(FormGroup, { label: "Time format", fieldId: "time-format", className: "time-format-control" }, /* @__PURE__ */ import_react75.default.createElement(ToggleGroup, { "aria-label": "Time format", isCompact: true }, /* @__PURE__ */ import_react75.default.createElement(ToggleGroupItem, { buttonId: "time-format-12", text: "12-hour", isSelected: timeFormat === "12", onChange: () => setTimeFormat("12") }), /* @__PURE__ */ import_react75.default.createElement(ToggleGroupItem, { buttonId: "time-format-24", text: "24-hour", isSelected: timeFormat === "24", onChange: () => setTimeFormat("24") }))), /* @__PURE__ */ import_react75.default.createElement("div", { className: "date-time-radios", role: "radiogroup", "aria-label": "Date and time setting" }, /* @__PURE__ */ import_react75.default.createElement(Radio, { id: "clock-automatic", name: "clock-mode", label: "Automatic", isChecked: clockMode === "automatic", onChange: () => setClockMode("automatic") }), /* @__PURE__ */ import_react75.default.createElement(Radio, { id: "clock-manual", name: "clock-mode", label: "Manual", isChecked: clockMode === "manual", onChange: () => setClockMode("manual") })), clockMode === "automatic" ? /* @__PURE__ */ import_react75.default.createElement(Alert, { isInline: true, variant: "success", title: "Date and time automatically set" }, /* @__PURE__ */ import_react75.default.createElement("p", null, "Syncing date and time from network time servers."), /* @__PURE__ */ import_react75.default.createElement("div", { className: "current-date-time", "aria-label": "Current date and time" }, /* @__PURE__ */ import_react75.default.createElement("div", null, /* @__PURE__ */ import_react75.default.createElement("span", null, "Current date"), /* @__PURE__ */ import_react75.default.createElement("strong", null, displayDate)), /* @__PURE__ */ import_react75.default.createElement("div", null, /* @__PURE__ */ import_react75.default.createElement("span", null, "Current time"), /* @__PURE__ */ import_react75.default.createElement("strong", null, displayTime)))) : /* @__PURE__ */ import_react75.default.createElement("div", { className: "date-time-manual-fields" }, /* @__PURE__ */ import_react75.default.createElement(FormGroup, { label: "Date", fieldId: "manual-date" }, /* @__PURE__ */ import_react75.default.createElement(TextInput, { id: "manual-date", type: "date", defaultValue: "2026-11-11" })), /* @__PURE__ */ import_react75.default.createElement(FormGroup, { label: "Time", fieldId: "manual-time" }, /* @__PURE__ */ import_react75.default.createElement(TextInput, { id: "manual-time", type: "time", defaultValue: timeFormat === "24" ? "22:42" : "10:42" })))), /* @__PURE__ */ import_react75.default.createElement("section", { className: "date-time-section time-zone-section", "aria-labelledby": "zone-settings-title" }, /* @__PURE__ */ import_react75.default.createElement(Title, { headingLevel: "h2", size: "lg", id: "zone-settings-title" }, "Time zone"), /* @__PURE__ */ import_react75.default.createElement("p", null, "Choose a time zone automatically or select one yourself."), /* @__PURE__ */ import_react75.default.createElement("div", { className: "date-time-radios", role: "radiogroup", "aria-label": "Time zone setting" }, /* @__PURE__ */ import_react75.default.createElement(Radio, { id: "zone-automatic", name: "zone-mode", label: "Automatic", isChecked: zoneMode === "automatic", onChange: () => setZoneMode("automatic") }), /* @__PURE__ */ import_react75.default.createElement(Radio, { id: "zone-manual", name: "zone-mode", label: "Manual", isChecked: zoneMode === "manual", onChange: () => setZoneMode("manual") })), zoneMode === "automatic" ? /* @__PURE__ */ import_react75.default.createElement(Alert, { isInline: true, variant: "success", title: "Time zone automatically set" }, /* @__PURE__ */ import_react75.default.createElement("p", null, "Using device location to select a time zone."), /* @__PURE__ */ import_react75.default.createElement("div", { className: "current-date-time current-time-zone", "aria-label": "Detected time zone" }, /* @__PURE__ */ import_react75.default.createElement("div", null, /* @__PURE__ */ import_react75.default.createElement("span", null, "Detected time zone"), /* @__PURE__ */ import_react75.default.createElement("strong", null, detectedTimeZone)))) : /* @__PURE__ */ import_react75.default.createElement(FormGroup, { label: "Selected time zone", fieldId: "selected-time-zone", className: "time-zone-select" }, /* @__PURE__ */ import_react75.default.createElement(TimeZoneSelect, { value: timeZone, onChange: setTimeZone, date: currentTime }))));
   };
   var ModeCard = ({ mode, selected, title, description, icon, onSelect }) => /* @__PURE__ */ import_react75.default.createElement(
     Card,

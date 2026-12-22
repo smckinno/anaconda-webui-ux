@@ -94,10 +94,30 @@ const languageOptions = [
     "French - Canada",
     "German - Switzerland",
     "Spanish - Puerto Rico",
+    "Arabic - Saudi Arabia",
+    "Chinese - China",
+    "Chinese - Taiwan",
+    "Czech - Czechia",
+    "Danish - Denmark",
+    "Dutch - Netherlands",
+    "Finnish - Finland",
+    "French - France",
+    "German - Germany",
+    "Italian - Italy",
+    "Japanese - Japan",
+    "Korean - South Korea",
+    "Polish - Poland",
+    "Portuguese - Brazil",
+    "Swedish - Sweden",
 ];
 
 const suggestedKeyboardOptions = ["English (US)", "de-qwerty"];
-const specialtyKeyboardOptions = ["adnw", "Dvorak", "Colemak"];
+const specialtyKeyboardOptions = [
+    "adnw", "Dvorak", "Colemak",
+    "Arabic", "Chinese", "Czech", "Danish", "Dutch",
+    "Finnish", "French (Canada)", "French (France)", "German",
+    "Italian", "Japanese", "Korean", "Polish", "Portuguese (Brazil)", "Swedish",
+];
 
 const SearchableSetupSelect = ({ id, label, placeholder, value, onChange, groups }) => {
     const [isOpen, setIsOpen] = useState(false);
@@ -111,6 +131,8 @@ const SearchableSetupSelect = ({ id, label, placeholder, value, onChange, groups
             id={id}
             isOpen={isOpen}
             selected={value}
+            maxMenuHeight="280px"
+            isScrollable
             onOpenChange={setIsOpen}
             onSelect={(_, selected) => {
                 onChange(selected);
@@ -145,22 +167,20 @@ const LanguageAndKeyboardContent = ({ language, keyboard, setLanguage, setKeyboa
     </Form>
 </section>;
 
-const TimeZoneSelect = ({ value, onChange }) => {
+const describeTimeZone = (timeZone, date) => ["longOffset", "long"].map(timeZoneName => new Intl.DateTimeFormat("en-US", { timeZone, timeZoneName }).formatToParts(date).find(part => part.type === "timeZoneName").value).join(" · ");
+
+const TimeZoneSelect = ({ value, onChange, date }) => {
     const [isOpen, setIsOpen] = useState(false);
     return <Select
         isOpen={isOpen}
         selected={value}
         onOpenChange={setIsOpen}
         onSelect={(_, selected) => { onChange(selected); setIsOpen(false); }}
-        toggle={toggleRef => <button ref={toggleRef} type="button" className="date-time-zone-toggle" onClick={() => setIsOpen(current => !current)}>
+        toggle={toggleRef => <button ref={toggleRef} id="selected-time-zone" aria-label={`Selected time zone: ${value}`} type="button" className="date-time-zone-toggle" onClick={() => setIsOpen(current => !current)}>
             <span>{value}</span><AngleDownIcon aria-hidden="true" />
         </button>}
     >
-        <SelectOption value="America/Denver" />
-        <SelectOption value="America/Chicago" />
-        <SelectOption value="America/Los_Angeles" />
-        <SelectOption value="America/New_York" />
-        <SelectOption value="UTC" />
+        {["America/Denver", "America/Chicago", "America/Los_Angeles", "America/New_York", "UTC"].map(zone => <SelectOption key={zone} value={zone} description={describeTimeZone(zone, date)}>{zone}</SelectOption>)}
     </Select>;
 };
 
@@ -183,11 +203,17 @@ const DateAndTimeContent = () => {
         <section className="date-time-section" aria-labelledby="clock-settings-title">
             <Title headingLevel="h2" size="lg" id="clock-settings-title">Date and time</Title>
             <p>Choose how this device sets its clock.</p>
+            <FormGroup label="Time format" fieldId="time-format" className="time-format-control">
+                <ToggleGroup aria-label="Time format" isCompact>
+                    <ToggleGroupItem buttonId="time-format-12" text="12-hour" isSelected={timeFormat === "12"} onChange={() => setTimeFormat("12")} />
+                    <ToggleGroupItem buttonId="time-format-24" text="24-hour" isSelected={timeFormat === "24"} onChange={() => setTimeFormat("24")} />
+                </ToggleGroup>
+            </FormGroup>
             <div className="date-time-radios" role="radiogroup" aria-label="Date and time setting">
-                <Radio id="clock-automatic" name="clock-mode" label="Automatically" isChecked={clockMode === "automatic"} onChange={() => setClockMode("automatic")} />
-                <Radio id="clock-manual" name="clock-mode" label="Manually" isChecked={clockMode === "manual"} onChange={() => setClockMode("manual")} />
+                <Radio id="clock-automatic" name="clock-mode" label="Automatic" isChecked={clockMode === "automatic"} onChange={() => setClockMode("automatic")} />
+                <Radio id="clock-manual" name="clock-mode" label="Manual" isChecked={clockMode === "manual"} onChange={() => setClockMode("manual")} />
             </div>
-            {clockMode === "automatic" ? <Alert isInline variant="success" title="Automatic time is on">
+            {clockMode === "automatic" ? <Alert isInline variant="success" title="Date and time automatically set">
                 <p>Syncing date and time from network time servers.</p>
                 <div className="current-date-time" aria-label="Current date and time">
                     <div><span>Current date</span><strong>{displayDate}</strong></div>
@@ -197,25 +223,18 @@ const DateAndTimeContent = () => {
                 <FormGroup label="Date" fieldId="manual-date"><TextInput id="manual-date" type="date" defaultValue="2026-11-11" /></FormGroup>
                 <FormGroup label="Time" fieldId="manual-time"><TextInput id="manual-time" type="time" defaultValue={timeFormat === "24" ? "22:42" : "10:42"} /></FormGroup>
             </div>}
-            <FormGroup label="Time format" fieldId="time-format" className="time-format-control">
-                <ToggleGroup aria-label="Time format" isCompact>
-                    <ToggleGroupItem buttonId="time-format-12" text="12-hour" isSelected={timeFormat === "12"} onChange={() => setTimeFormat("12")} />
-                    <ToggleGroupItem buttonId="time-format-24" text="24-hour" isSelected={timeFormat === "24"} onChange={() => setTimeFormat("24")} />
-                </ToggleGroup>
-                <p>Choose how time is displayed. This preference works with either clock setting.</p>
-            </FormGroup>
         </section>
         <section className="date-time-section time-zone-section" aria-labelledby="zone-settings-title">
             <Title headingLevel="h2" size="lg" id="zone-settings-title">Time zone</Title>
             <p>Choose a time zone automatically or select one yourself.</p>
             <div className="date-time-radios" role="radiogroup" aria-label="Time zone setting">
-                <Radio id="zone-automatic" name="zone-mode" label="Automatically" isChecked={zoneMode === "automatic"} onChange={() => setZoneMode("automatic")} />
-                <Radio id="zone-manual" name="zone-mode" label="Manually" isChecked={zoneMode === "manual"} onChange={() => setZoneMode("manual")} />
+                <Radio id="zone-automatic" name="zone-mode" label="Automatic" isChecked={zoneMode === "automatic"} onChange={() => setZoneMode("automatic")} />
+                <Radio id="zone-manual" name="zone-mode" label="Manual" isChecked={zoneMode === "manual"} onChange={() => setZoneMode("manual")} />
             </div>
-            {zoneMode === "automatic" ? <Alert isInline variant="success" title="Automatic time zone is on">
+            {zoneMode === "automatic" ? <Alert isInline variant="success" title="Time zone automatically set">
                 <p>Using device location to select a time zone.</p>
                 <div className="current-date-time current-time-zone" aria-label="Detected time zone"><div><span>Detected time zone</span><strong>{detectedTimeZone}</strong></div></div>
-            </Alert> : <FormGroup label="Selected time zone" fieldId="selected-time-zone" className="time-zone-select"><TimeZoneSelect value={timeZone} onChange={setTimeZone} /><p>UTC−07:00 · Mountain Time</p></FormGroup>}
+            </Alert> : <FormGroup label="Selected time zone" fieldId="selected-time-zone" className="time-zone-select"><TimeZoneSelect value={timeZone} onChange={setTimeZone} date={currentTime} /></FormGroup>}
         </section>
     </section>;
 };
